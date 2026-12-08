@@ -94,7 +94,9 @@ It must be an API key from the console, not a key for an editor integration.
 
 ## Cost
 
-TBD by the live proof
+Measured on 2026-12-08 on the bundled example review (about 14 KB) plus the method: `Model: grok-4.7 · Tokens: in 8811, out 31252 (reasoning 30518) · Cost: US$ 0.2034`, answered in 260 s.
+Nearly all of the output is reasoning at the default effort `high`; `--esforco medium` or `low` costs less.
+The visible-output cap is 64000 tokens, because reasoning counts against it and used 30518 here.
 
 ## Why it lives outside `reader/`
 

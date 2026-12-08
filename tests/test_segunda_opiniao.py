@@ -242,7 +242,7 @@ def test_01_sucesso_com_variavel_de_ambiente(cena):
     corpo = pedido["corpo"]
     assert corpo["store"] is False
     assert corpo["model"] == "grok-4.7"
-    assert corpo["max_output_tokens"] == 32000
+    assert corpo["max_output_tokens"] == 64000
     assert corpo["reasoning"] == {"effort": "high"}
     assert PRIMEIRA_LINHA_METODO in corpo["instructions"]
     assert corpo["input"] == RELATORIO

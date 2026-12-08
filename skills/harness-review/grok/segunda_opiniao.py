@@ -41,7 +41,7 @@ METODO = AQUI.parents[1] / "METHOD.md"
 PLUGIN = AQUI.parents[3] / ".claude-plugin" / "plugin.json"
 ENDERECO = "https://api.x.ai/v1/responses"
 HOSTS_LOCAIS = {"127.0.0.1", "localhost", "::1"}
-MAX_SAIDA = 32000
+MAX_SAIDA = 64000
 
 PROMPT = (
     "You are a second reviewer of a harness review written by another model. "
