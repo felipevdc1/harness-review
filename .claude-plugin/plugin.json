@@ -1,7 +1,7 @@
 {
   "name": "harness-review",
-  "version": "1.0.4",
-  "description": "Review a routine, skill or project and find, step by step, what the AI does that code or a person should do (and the other way round), measured from your local Claude Code transcripts. Reads only; writes one report.",
+  "version": "1.1.0",
+  "description": "Review a routine, skill or project and find, step by step, what the AI does that code or a person should do (and the other way round), measured from your local Claude Code transcripts. Reads only, apart from an optional second opinion by Grok on the finished report; writes one report.",
   "author": {
     "name": "Felipe Vieira Domingues Carneiro"
   },

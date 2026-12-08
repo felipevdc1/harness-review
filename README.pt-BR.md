@@ -15,7 +15,7 @@
 
 <p align="center"><strong>Descubra o que a sua IA faz que devia ser código.</strong></p>
 
-<p align="center">Uma skill do <strong>Claude Code</strong> que revisa uma rotina, uma skill ou um projeto passo a passo e diz, em cada passo, se quem devia fazer é a IA, uma pessoa ou o código, com o que cada mudança economiza e o que ela perde. Todo número vem das suas próprias execuções passadas, lidas das transcrições locais. Ela só lê e escreve um relatório.</p>
+<p align="center">Uma skill do <strong>Claude Code</strong> que revisa uma rotina, uma skill ou um projeto passo a passo e diz, em cada passo, se quem devia fazer é a IA, uma pessoa ou o código, com o que cada mudança economiza e o que ela perde. Todo número vem das suas próprias execuções passadas, lidas das transcrições locais. Ela só lê, fora uma segunda opinião do Grok quando você define uma chave do Grok, e escreve um relatório.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2340d0?labelColor=15172b" alt="Licença Apache-2.0" /></a>
@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-skill-6f5410?labelColor=15172b" alt="Funciona como skill do Claude Code" />
 </p>
 
-<p align="center"><a href="#instalar"><strong>Instalar</strong></a> · <a href="#como-funciona">Como funciona</a> · <a href="#primeira-vez">Primeira vez</a> · <a href="#nunca">O que ela nunca faz</a> · <a href="#regras-locais">Regras locais</a> · <a href="#requisitos">Requisitos</a></p>
+<p align="center"><a href="#instalar"><strong>Instalar</strong></a> · <a href="#como-funciona">Como funciona</a> · <a href="#primeira-vez">Primeira vez</a> · <a href="#nunca">O que ela nunca faz</a> · <a href="#grok">Segunda opinião do Grok</a> · <a href="#regras-locais">Regras locais</a> · <a href="#requisitos">Requisitos</a></p>
 
 <a id="instalar"></a>
 
@@ -118,9 +118,23 @@ O relatório deve apontar a ordenação por prioridade como trabalho de código:
 
 - Nunca constrói, edita ou roda nada que mude o alvo.
 - Escreve um arquivo só: o relatório.
-- Lê as transcrições localmente e não manda nada para lugar nenhum.
+- Lê as transcrições localmente e não manda nada para lugar nenhum, fora uma segunda opinião do Grok quando você define uma chave do Grok.
 - Nunca inventa número: uma contagem de execuções, uma mediana ou um custo ou vem da resposta do leitor, citada com o comando, ou o relatório diz que não foi medido.
 - Nunca transforma um item em tarefa ou plano sem o seu sim.
+
+<a id="grok"></a>
+
+## Segunda opinião do Grok (opcional)
+
+Quando você define uma chave do Grok, a skill pede ao Grok uma segunda opinião sobre cada relatório pronto, sozinha.
+Ela manda duas coisas: o relatório pronto, com a sua pasta pessoal escrita como `~`, e o método, `skills/harness-review/METHOD.md`, como as instruções do revisor.
+Os arquivos, o código e as transcrições do alvo nunca são enviados, e todo pedido vai com `store=false`, para a xAI não guardar a resposta.
+A crítica do Grok entra no fim do relatório como uma seção própria e identificada, com o modelo, a data, os tokens e o custo.
+A única recusa: se o relatório tiver um segredo (uma chave de API, uma chave privada, um token), nada é enviado.
+Sem chave, nada acontece e a skill não fala do Grok.
+
+A chave, as opções, os códigos de saída e a ordem das checagens estão em [skills/harness-review/grok/README.md](skills/harness-review/grok/README.md) (em inglês).
+Uma revisão do exemplo com a seção do Grok no fim está em [examples/daily-digest/review-with-grok.md](examples/daily-digest/review-with-grok.md).
 
 <a id="regras-locais"></a>
 

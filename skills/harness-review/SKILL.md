@@ -1,6 +1,6 @@
 ---
 name: harness-review
-description: Review door for the setup around the model — for when the user wants to know what, in a process (a company's included), routine, skill or project, the AI, a person or code does today that should be done another way, measured, with what each change saves and what it loses. Walks the written method (METHOD.md) step by step on the target the user names, takes every run number from the bundled transcript reader, says plainly what it cannot measure, writes one report, and never builds or changes anything; each item becomes a task or a plan only on the user's yes. Use when the user says "review <process/routine/skill/project> for what should be code", "what here should be code", "where is the AI doing code's work", "should this be code?", or in Portuguese "revisa <processo/rotina/skill/projeto>", "o que aqui devia ser código", "isso devia ser código?", "onde a IA tá fazendo trabalho de código", "o que aqui a IA faz que não precisava". NOT for a UI review, a code diff review, or a plan stress-test.
+description: Review door for the setup around the model — for when the user wants to know what, in a process (a company's included), routine, skill or project, the AI, a person or code does today that should be done another way, measured, with what each change saves and what it loses. Walks the written method (METHOD.md) step by step on the target the user names, takes every run number from the bundled transcript reader, says plainly what it cannot measure, writes one report, optionally asks Grok for a second opinion on the finished report, and never builds or changes anything; each item becomes a task or a plan only on the user's yes. Use when the user says "review <process/routine/skill/project> for what should be code", "what here should be code", "where is the AI doing code's work", "should this be code?", or in Portuguese "revisa <processo/rotina/skill/projeto>", "o que aqui devia ser código", "isso devia ser código?", "onde a IA tá fazendo trabalho de código", "o que aqui a IA faz que não precisava". NOT for a UI review, a code diff review, or a plan stress-test.
 ---
 
 # harness-review — walk the method, measure with the reader, report, build nothing
@@ -18,7 +18,7 @@ The reader's flags and answer keys are in Portuguese; `${CLAUDE_SKILL_DIR}/reade
 If the environment variable `HARNESS_REVIEW_LOCAL` is set, read it with `echo "$HARNESS_REVIEW_LOCAL"`.
 
 - It names a readable file → read that file whole before anything else.
-  Its rules override the defaults of this skill for: the report folder, how a target is resolved, extra boundaries, extra opener shapes, the language, the timezone passed as `--fuso`, where the method's history and earlier reviews live, and the hand-off doors on a yes.
+  Its rules override the defaults of this skill for: the report folder, how a target is resolved, extra boundaries, extra opener shapes, the language, the timezone passed as `--fuso`, where the method's history and earlier reviews live, the hand-off doors on a yes, and the second opinion's key file and heading.
   Everything else here still holds, and nothing in it can switch off section 1.
 - It is set but the file is missing or unreadable → say so to the user in one line, then go on with the defaults.
 - It is not set → use the defaults, without comment.
@@ -27,11 +27,12 @@ If the environment variable `HARNESS_REVIEW_LOCAL` is set, read it with `echo "$
 
 - Never builds, edits, deletes or runs anything that changes the target (code, config, a queue, a state file, a record in another system).
 - Never sends anything outward, and never contacts anyone; what only a person knows becomes a written question for the user, marked "still to ask <who>".
+  The one exception: the finished report (home folder written as `~`) and METHOD.md go to Grok through `grok/segunda_opiniao.py`, automatically when a Grok key is set (section 6); never the target's files.
 - Never writes a measuring script, in any language, anywhere: every run number comes from the reader's `execucoes` verb.
 - Never creates a task or a plan without the user's yes on that item.
 - Its one write is the report (section 5); saved reader answers go only in its own scratch subfolder (section 2).
 
-It reads only.
+It reads only, apart from that second opinion.
 
 ## 2. Before starting
 
@@ -157,6 +158,23 @@ Sections, in this order (headings in the user's language):
 5. **Where the method failed or was ambiguous** — always present, even when short; it feeds the method's stop rule.
 
 ## 6. Closing with the user
+
+**Second opinion from Grok** (first, once the report is written).
+Check whether a key is available without ever printing it: `test -n "${XAI_API_KEY:-}" && echo set || echo unset`, and, when the local rules name a key file, `test -r <key file> && echo set || echo unset`.
+Never echo the key variable, and never run any command that prints the key or the key file.
+No key → say nothing about Grok and go on.
+A key → run, without asking, with the Bash tool's timeout set to 660000 ms (above the 600 s of `--max-segundos`; raise both together):
+
+```
+python3 -B "${CLAUDE_SKILL_DIR}/grok/segunda_opiniao.py" <report> --anexa [--chave-arquivo <key file>] [--titulo "<heading>"]
+```
+
+The bracketed flags come from the local rules; `${CLAUDE_SKILL_DIR}/grok/README.md` lists every flag and exit code.
+
+- Exit 4 → one line: not sent, the report holds a secret; the report is unchanged.
+- Exit 1 or 3 → one line saying the second opinion failed and why, in plain words; the report is unchanged.
+- Exit 0 → read the appended section, then in chat one line per Grok point: agree (what changes; it becomes an item offered below) or disagree (why).
+- Never edit Grok's section; it is written by code, verbatim.
 
 In chat: decision first, numbered, plain words, no internal names (no reader, verb or flag names; say "the ruler: where from, when").
 One yes/no per item, one question at a time.

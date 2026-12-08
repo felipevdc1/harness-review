@@ -7,7 +7,7 @@
     {
       "name": "harness-review",
       "source": "./",
-      "description": "Find what your AI does that code should do, measured from your own transcripts. Reads only; writes one report."
+      "description": "Find what your AI does that code should do, measured from your own transcripts. Reads only, apart from an optional second opinion by Grok on the finished report; writes one report."
     }
   ]
 }

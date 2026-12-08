@@ -15,7 +15,7 @@
 
 <p align="center"><strong>Find what your AI does that code should do.</strong></p>
 
-<p align="center">A <strong>Claude Code</strong> skill that reviews a routine, a skill or a project step by step and says, for each step, whether the AI, a person or code should do it, with what each change saves and what it loses. Every number comes from your own past runs, read from your local transcripts. It reads only and writes one report.</p>
+<p align="center">A <strong>Claude Code</strong> skill that reviews a routine, a skill or a project step by step and says, for each step, whether the AI, a person or code should do it, with what each change saves and what it loses. Every number comes from your own past runs, read from your local transcripts. It reads only, apart from a second opinion by Grok when you set a Grok key, and writes one report.</p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-2340d0?labelColor=15172b" alt="Apache-2.0 license" /></a>
@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/Claude%20Code-skill-6f5410?labelColor=15172b" alt="Works as a Claude Code skill" />
 </p>
 
-<p align="center"><a href="#install"><strong>Install</strong></a> · <a href="#how-it-works">How it works</a> · <a href="#first-run">First run</a> · <a href="#never">What it never does</a> · <a href="#local-rules">Local rules</a> · <a href="#requirements">Requirements</a></p>
+<p align="center"><a href="#install"><strong>Install</strong></a> · <a href="#how-it-works">How it works</a> · <a href="#first-run">First run</a> · <a href="#never">What it never does</a> · <a href="#grok">Second opinion by Grok</a> · <a href="#local-rules">Local rules</a> · <a href="#requirements">Requirements</a></p>
 
 <a id="install"></a>
 
@@ -118,9 +118,23 @@ The report should flag the priority sort as work for code: a fixed-field decisio
 
 - It never builds, edits or runs anything that changes the target.
 - It writes one file: the report.
-- It reads transcripts locally and sends nothing anywhere.
+- It reads transcripts locally and sends nothing anywhere, apart from a second opinion by Grok when you set a Grok key.
 - It never invents a number: a run count, a median or a cost either comes from the reader's output, quoted with its command, or the report says it was not measured.
 - It never turns an item into a task or a plan without your yes.
+
+<a id="grok"></a>
+
+## Second opinion by Grok (optional)
+
+When you set a Grok key, the skill asks Grok for a second opinion on every finished report, automatically.
+It sends two things: the finished report, with your home folder written as `~`, and the method, `skills/harness-review/METHOD.md`, as the reviewer's instructions.
+The target's files, code and transcripts are never sent, and every request carries `store=false`, so xAI does not keep the response.
+Grok's critique is appended to the report as its own labelled section, with the model, date, tokens and cost.
+The one refusal: if the report holds a secret (an API key, a private key, a token), nothing is sent.
+With no key, nothing happens and the skill says nothing about Grok.
+
+The key, the flags, the exit codes and the order of checks are in [skills/harness-review/grok/README.md](skills/harness-review/grok/README.md).
+A review of the example with Grok's section appended is in [examples/daily-digest/review-with-grok.md](examples/daily-digest/review-with-grok.md).
 
 <a id="local-rules"></a>
 
